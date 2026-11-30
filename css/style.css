@@ -2,7 +2,7 @@
 
 :root {
   /* Colors*/
-  --color--primery-red: #ff0501;
+  --color-red: #ff0501;
   --color-black: #111111;
   --color-white: #ffffff;
   --color-light-grey: #e8e8e8;
@@ -17,7 +17,7 @@
   --size-md: 1rem;
   --size-sm: 0.75rem;
   --size-xs: 0.5rem;
-  --size-block: 80rem;
+  --size-block: 60.25rem;
   --size-canvas: 90rem;
 
   /****************** FONTS **********************/
@@ -27,7 +27,7 @@
   --font-h4: 700 clamp(1.5rem, 5vw, 1.75rem) "Barlow Condensed", serif;
   --font-h5: 700 clamp(1.25rem, 5vw, 24px) "Barlow Condensed", serif;
   --font-p: 400 clamp(0.875rem, 5vw, 1rem) "Open sans", sans-serif;
-  --font-label: 700 clamp(0.75rem, 5vw, 0.75rem) "Open sans", sans-serif;
+  --font-eyebrow: 500 clamp(0.75rem, 5vw, 0.875rem) "Open sans", sans-serif;
   --font-link: 700 clamp(0.875rem, 5vw, 1rem) "Open sans", sans-serif;
 }
 
@@ -58,22 +58,43 @@ ul,
 ol {
   list-style: none;
 }
-/******************** Components ********************/
-h1 .heading-h1 {
+
+/*animation */
+
+@keyframes slider {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+/***
+  
+} 
+*************************************** Components *******************************************************/
+h1,
+.heading-h1 {
   font: var(--font-h1);
 }
-h2 .heading-h2 {
+
+h2,
+.heading-h2 {
   font: var(--font-h2);
 }
 
-h3 .heading-h3 {
+h3,
+.heading-h3 {
   font: var(--font-h3);
 }
-h4 .heading-h4 {
+
+h4,
+.heading-h4 {
   font: var(--font-h4);
 }
 
-h5 .heading-h5 {
+h5,
+.heading-h5 {
   font: var(--font-h5);
 }
 
@@ -82,8 +103,12 @@ span,
 li {
   font: var(--font-p);
 
-  &.label {
-    font: var(--font-label);
+  &.eyebrow {
+    font: var(--font-eyebrow);
+  }
+
+  &.red-text {
+    color: var(--color-red);
   }
 }
 
@@ -92,17 +117,19 @@ a {
 }
 
 section {
-  background-color: var(--color--primery-red);
-  width: var(--size-canvas);
-  height: 100px;
+  max-width: var(--size-canvas);
   margin: 0 auto;
+  padding: var(--size-xxl) 0;
 }
 
 .block {
-  background-color: black;
   margin: 0 auto;
-  width: var(--size-block);
-  height: 100px;
+  max-width: var(--size-block);
+  min-height: 50px;
+
+  &.block-grey {
+    background-color: var(--color-light-grey);
+  }
 }
 
 .btn {
@@ -111,19 +138,27 @@ section {
   background-color: var(--color-black);
   color: var(--color-white);
   border: 2px solid transparent;
-  gap: var(--size-xs);
 
-  &.btn-lg {
+  text-transform: uppercase;
+
+  &.btn-lg-dark {
     padding: var(--size-md) var(--size-sm);
+    border: 2px solid var(--color-white);
+  }
+  &.btn-lg-red {
+    padding: var(--size-md) var(--size-sm);
+    border: 2px solid var(--color-red);
+    background-color: var(--color-red);
+    color: var(--color-white);
   }
 
   &.btn-red {
-    background-color: var(--color--primery-red);
+    background-color: var(--color-red);
     color: var(--color-white);
-    border: 2px solid var(--color-white);
+    border: 2px solid transparent;
 
     &.bug {
-      border: 2px solid var(--color--primery-red);
+      border: 2px solid var(--color-red);
       box-shadow: 0 var(--size-xs) --sm 0 var(--color-shadow);
     }
   }
@@ -133,4 +168,108 @@ section {
     color: var(--color-black);
     border: 2px solid var(--color-black);
   }
+}
+
+/****************************************** Header *******************************************************/
+.header {
+  display: flex;
+  margin: 0 auto;
+  flex-direction: column;
+}
+
+.header__top {
+  display: flex;
+  background-color: var(--color-black);
+  color: var(--color-white);
+  justify-content: center;
+  border-bottom: 0.1875rem solid var(--color-red);
+  padding: var(--size-sm) 0;
+  max-width: none;
+}
+
+.header__botton {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--size-md) 0;
+  width: 100%;
+  max-width: var(--size-block);
+  margin: 0 auto;
+}
+
+.header__logo {
+  width: 16rem;
+  height: auto;
+}
+.header__nav {
+  display: flex;
+  gap: var(--size-md);
+  align-items: center;
+}
+
+/********************** Hero ***********************/
+
+.hero {
+  background-color: var(--color-black);
+  max-width: none;
+  margin: 0 auto;
+}
+.hero__block {
+  display: flex;
+  justify-content: center;
+  color: var(--color-white);
+  align-content: center;
+  gap: var(--size-xl);
+  flex-wrap: wrap;
+}
+.hero__block-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--size-md);
+  flex: 1 1 21.875rem;
+}
+.hero__btn {
+  display: flex;
+  gap: var(--size-sm);
+}
+.hero__block-right {
+  display: flex;
+  flex-direction: column;
+  flex: 2 2 21.875rem;
+}
+.hero__overlay {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--color-red);
+  padding: var(--size-xs);
+  max-width: 30%;
+  gap: var(--size-sm);
+
+  position: relative;
+  bottom: 1.875rem;
+  right: 1.875rem;
+}
+
+/**************************** slider*******************************/
+
+.slider {
+  background-color: var(--color-red);
+  color: var(--color-white);
+  padding: var(--size-sm) 0;
+  max-width: none;
+  overflow: hidden;
+}
+
+.slider-ul {
+  display: flex;
+  gap: var(--size-lg);
+ 
+  text-transform: uppercase;
+
+  animation-name: slider;
+  animation-duration: 75s;
+  animation-iteration-count: infinite;
+
 }
