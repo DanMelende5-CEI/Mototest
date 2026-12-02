@@ -31,11 +31,8 @@
   --font-eyebrow: 700 clamp(0.75rem, 5vw, 0.875rem) "Open sans", sans-serif;
   --font-link: 700 clamp(0.875rem, 5vw, 1rem) "Open sans", sans-serif;
 
-<<<<<<< HEAD
 
 
-=======
->>>>>>> miLaptop
   /* Flex */
   --flex: 1 1 21.875rem;
 }
@@ -169,7 +166,7 @@ section {
   background-color: var(--color-black);
   color: var(--color-white);
   border: 2px solid transparent;
-
+width: fit-content;
   text-transform: uppercase;
 
   &.btn-lg-dark {
@@ -183,6 +180,7 @@ section {
     background-color: var(--color-red);
     color: var(--color-white);
   }
+
   &.btn-lg-white {
     padding: var(--size-md) var(--size-sm);
     border: 2px solid transparent;
@@ -245,6 +243,9 @@ section {
   align-items: center;
 }
 
+/********************************** INDEX ***********************************/
+
+
 /********************** Hero ***********************/
 
 
@@ -284,7 +285,7 @@ section {
   align-items: center;
   background-color: var(--color-red);
   padding: var(--size-xs);
-  max-width: 30%;
+  max-width: fit-content;
   gap: var(--size-sm);
 
   position: relative;
@@ -374,7 +375,6 @@ section {
   display: flex;
   flex-direction: column;
   gap: var(--size-lg);
-<<<<<<< HEAD
 }
 
 .taxonomy__head {
@@ -383,15 +383,6 @@ section {
   gap: var(--size-sm);
 }
 
-=======
-}
-.taxonomy__head {
-  display: flex;
-  flex-direction: column;
-  gap: var(--size-sm);
-}
-
->>>>>>> miLaptop
 .taxonomy__head-bottom {
   display: flex;
   justify-content: space-between;
@@ -404,15 +395,6 @@ section {
   gap: var(--size-lg);
 }
 
-<<<<<<< HEAD
-
-=======
-.taxonomy__grid-severity {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));
-  border: px solid var(--color-black);
-}
->>>>>>> miLaptop
 .taxonomy__card {
   display: flex;
   flex-direction: column;
@@ -420,7 +402,6 @@ section {
   border: 2px solid var(--color-black);
   padding: var(--size-lg);
 
-<<<<<<< HEAD
 }
 
 .taxonomy__grid__severity {
@@ -505,11 +486,11 @@ section {
   align-items: center;
   flex-direction: column;
 }
-=======
-  &.taxonomy__card-severity {
-    border-right: 2px solid var(--color-black);
-  }
+
+&.taxonomy__card-severity {
+  border-right: 2px solid var(--color-black);
 }
+
 
 /************************** Footer *******************/
 
@@ -524,12 +505,14 @@ section {
   width: 180px;
   height: auto;
 }
+
 .footer__block {
   display: flex;
   color: var(--color-white);
   gap: var(--size-xl);
   flex-wrap: wrap;
 }
+
 .footer__column {
   display: flex;
   flex-direction: column;
@@ -542,6 +525,7 @@ section {
 
   &.footer__column-center {
     flex: 1 1;
+
     & ul {
       display: flex;
       flex-direction: column;
@@ -553,20 +537,32 @@ section {
   &.footer__column-right {
     flex: 1 1;
     color: var(--color-grey);
+
     & ul {
       display: flex;
       flex-direction: column;
       gap: var(--size-xs);
 
-       & li a {
-      display: flex;
-      align-items: center;
-      gap: var(--size-sm);
+      & li a {
+        display: flex;
+        align-items: center;
+        gap: var(--size-sm);
+      }
     }
-    }
-
-   
   }
 }
 
->>>>>>> miLaptop
+/********************************** STORE  ***********************************/
+
+/************************** Store Hero  *******************/
+
+.store__hero__block {
+  display: flex;
+  color: var(--color-white);
+  align-content: start;
+  gap: var(--size-xl);
+  flex-wrap: wrap;
+  flex-direction: column;
+  min-height: 20vh;
+
+}
