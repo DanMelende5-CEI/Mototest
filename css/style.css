@@ -11,7 +11,6 @@
   --color-feeedback-error: #1e40af;
   --color-shadow: rgba(16, 24, 40, 0.35);
 
-
   /* Sizes */
 
   --size-xxl: 4rem;
@@ -32,8 +31,11 @@
   --font-eyebrow: 700 clamp(0.75rem, 5vw, 0.875rem) "Open sans", sans-serif;
   --font-link: 700 clamp(0.875rem, 5vw, 1rem) "Open sans", sans-serif;
 
+<<<<<<< HEAD
 
 
+=======
+>>>>>>> miLaptop
   /* Flex */
   --flex: 1 1 21.875rem;
 }
@@ -372,6 +374,7 @@ section {
   display: flex;
   flex-direction: column;
   gap: var(--size-lg);
+<<<<<<< HEAD
 }
 
 .taxonomy__head {
@@ -380,11 +383,19 @@ section {
   gap: var(--size-sm);
 }
 
+=======
+}
+.taxonomy__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-sm);
+}
+
+>>>>>>> miLaptop
 .taxonomy__head-bottom {
   display: flex;
   justify-content: space-between;
   align-items: end;
-
 }
 
 .taxonomy__grid {
@@ -393,7 +404,15 @@ section {
   gap: var(--size-lg);
 }
 
+<<<<<<< HEAD
 
+=======
+.taxonomy__grid-severity {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));
+  border: px solid var(--color-black);
+}
+>>>>>>> miLaptop
 .taxonomy__card {
   display: flex;
   flex-direction: column;
@@ -401,6 +420,7 @@ section {
   border: 2px solid var(--color-black);
   padding: var(--size-lg);
 
+<<<<<<< HEAD
 }
 
 .taxonomy__grid__severity {
@@ -485,3 +505,68 @@ section {
   align-items: center;
   flex-direction: column;
 }
+=======
+  &.taxonomy__card-severity {
+    border-right: 2px solid var(--color-black);
+  }
+}
+
+/************************** Footer *******************/
+
+.footer {
+  background-color: var(--color-black);
+  max-width: none;
+  margin: 0 auto;
+  padding: var(--size-xxl) 0;
+}
+
+.footer__logo {
+  width: 180px;
+  height: auto;
+}
+.footer__block {
+  display: flex;
+  color: var(--color-white);
+  gap: var(--size-xl);
+  flex-wrap: wrap;
+}
+.footer__column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-sm);
+
+  &.footer__column-left {
+    flex: 1 2 180px;
+    color: var(--color-grey);
+  }
+
+  &.footer__column-center {
+    flex: 1 1;
+    & ul {
+      display: flex;
+      flex-direction: column;
+      gap: var(--size-sm);
+    }
+  }
+
+
+  &.footer__column-right {
+    flex: 1 1;
+    color: var(--color-grey);
+    & ul {
+      display: flex;
+      flex-direction: column;
+      gap: var(--size-xs);
+
+       & li a {
+      display: flex;
+      align-items: center;
+      gap: var(--size-sm);
+    }
+    }
+
+   
+  }
+}
+
+>>>>>>> miLaptop
