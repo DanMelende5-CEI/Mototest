@@ -206,6 +206,8 @@ width: fit-content;
   }
 }
 
+
+
 /****************************************** Header *******************************************************/
 .header {
   display: flex;
@@ -222,7 +224,7 @@ width: fit-content;
   max-width: none;
 }
 
-.header__botton {
+.header__bottom {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -230,8 +232,14 @@ width: fit-content;
   width: 100%;
   max-width: var(--size-block);
   margin: 0 auto;
+  
 }
 
+.header__bottom-left{
+  display: flex;
+  gap: var(--size-lg);
+  align-items: center;
+}
 .header__logo {
   width: 16rem;
   height: auto;
@@ -239,8 +247,16 @@ width: fit-content;
 
 .header__nav {
   display: flex;
-  gap: var(--size-md);
+  gap: var(--size-lg);
   align-items: center;
+}
+
+.search-bar{
+display: flex;
+min-width: 280px;
+padding: var(--size-md) var(--size-sm);
+border: 2px solid var(--color-black);
+
 }
 
 /********************************** INDEX ***********************************/
