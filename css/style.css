@@ -31,15 +31,13 @@
   --font-eyebrow: 700 clamp(0.75rem, 5vw, 0.875rem) "Open sans", sans-serif;
   --font-link: 700 clamp(0.875rem, 5vw, 1rem) "Open sans", sans-serif;
 
-
-
   /* Flex */
   --flex: 1 1 21.875rem;
 }
 
 /******************** GENERAL ********************/
 
-* {
+*{
   padding: 0;
   margin: 0;
   box-sizing: border-box;
@@ -110,7 +108,8 @@ h5,
 
 p,
 span,
-li {
+li,
+form {
   font: var(--font-p);
 
   &.eyebrow {
@@ -166,7 +165,7 @@ section {
   background-color: var(--color-black);
   color: var(--color-white);
   border: 2px solid transparent;
-width: fit-content;
+  width: fit-content;
   text-transform: uppercase;
 
   &.btn-lg-dark {
@@ -206,8 +205,6 @@ width: fit-content;
   }
 }
 
-
-
 /****************************************** Header *******************************************************/
 .header {
   display: flex;
@@ -232,10 +229,9 @@ width: fit-content;
   width: 100%;
   max-width: var(--size-block);
   margin: 0 auto;
-  
 }
 
-.header__bottom-left{
+.header__bottom-left {
   display: flex;
   gap: var(--size-lg);
   align-items: center;
@@ -251,20 +247,15 @@ width: fit-content;
   align-items: center;
 }
 
-.search-bar{
-display: flex;
-min-width: 280px;
-padding: var(--size-md) var(--size-sm);
-border: 2px solid var(--color-black);
-
+.form__field {
+  display: flex;
+  padding: var(--size-md) var(--size-sm);
+  border: 2px solid var(--color-black);
 }
 
 /********************************** INDEX ***********************************/
 
-
 /********************** Hero ***********************/
-
-
 
 .hero__block {
   display: flex;
@@ -274,7 +265,6 @@ border: 2px solid var(--color-black);
   gap: var(--size-xl);
   flex-wrap: wrap;
   min-height: 60vh;
-
 }
 
 .hero__block-left {
@@ -360,7 +350,6 @@ border: 2px solid var(--color-black);
 
 /**************************** Process *******************************/
 
-
 .process__block {
   display: flex;
   flex-direction: column;
@@ -417,7 +406,6 @@ border: 2px solid var(--color-black);
   gap: var(--size-xs);
   border: 2px solid var(--color-black);
   padding: var(--size-lg);
-
 }
 
 .taxonomy__grid__severity {
@@ -426,7 +414,6 @@ border: 2px solid var(--color-black);
   border-top: 2px solid var(--color-black);
   border-left: 2px solid var(--color-black);
   border-bottom: 2px solid var(--color-black);
-  ;
 }
 
 .taxonomy__card__severity {
@@ -435,9 +422,6 @@ border: 2px solid var(--color-black);
   gap: var(--size-xs);
   border-right: 2px solid var(--color-black);
   padding: var(--size-md);
-
-
-
 }
 
 .severity__bar {
@@ -461,9 +445,7 @@ border: 2px solid var(--color-black);
   }
 }
 
-
 /**************************** Reporting  *******************************/
-
 
 .reporting__block {
   display: flex;
@@ -492,7 +474,6 @@ border: 2px solid var(--color-black);
 
 /**************************** CTA *******************************/
 
-
 .cta__block {
   display: flex;
   justify-content: center;
@@ -506,7 +487,6 @@ border: 2px solid var(--color-black);
 &.taxonomy__card-severity {
   border-right: 2px solid var(--color-black);
 }
-
 
 /************************** Footer *******************/
 
@@ -549,7 +529,6 @@ border: 2px solid var(--color-black);
     }
   }
 
-
   &.footer__column-right {
     flex: 1 1;
     color: var(--color-grey);
@@ -579,6 +558,34 @@ border: 2px solid var(--color-black);
   gap: var(--size-xl);
   flex-wrap: wrap;
   flex-direction: column;
-  min-height: 20vh;
+  min-height: 30vh;
+}
 
+
+
+.store__block{
+display: flex;
+flex-direction: column;
+gap: var(--size-lg);
+}
+
+.store__head{
+   display: flex;
+  flex-direction: column;
+  gap: var(--size-sm);
+}
+/************************** filters *******************/
+.filters{
+  display: flex;
+border:  .1875rem solid var(--color-black);
+padding: var(--size-lg);
+
+}
+
+
+#filters__form{
+  display: flex;
+  gap: var(--size-md);
+  align-items: center;
+  justify-content: center;
 }
