@@ -179,6 +179,8 @@ section {
   justify-content: center;
   text-transform: uppercase;
   width: fit-content;
+  align-items: center;
+  gap: var(--size-xs);
   
 
   &.btn-lg-dark {
@@ -641,7 +643,7 @@ section {
   font: var(--font-h5);
   text-transform: uppercase;
 }
-/************************** products *******************/
+/************************** products grid *******************/
 .products__block {
   display: flex;
   flex-direction: column;
@@ -685,4 +687,11 @@ font:var(--font-h5)
   font: var(--font-h4)
 
 }
-                                <span class="product__price
+
+/************************** Product *****************/
+
+.product__trace{
+  display: flex;
+  justify-content: space-between;
+align-items: center;
+}
