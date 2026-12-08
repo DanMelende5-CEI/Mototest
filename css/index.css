@@ -34,9 +34,12 @@
   /* Flex */
   --flex: 1 1 21.875rem;
 
-
   /* borders */
-  --black-border: .125rem solid var(--color-black);
+  --black-border: 0.125rem solid var(--color-black);
+
+  /* field height*/
+
+  --field-height: 2.75rem;
 }
 
 /******************** GENERAL ********************/
@@ -67,7 +70,6 @@ ol {
   list-style: none;
 }
 
-
 button {
   border: none;
   background: none;
@@ -88,8 +90,6 @@ button {
     transform: translateX(-70%);
   }
 }
-
-
 
 /*************************************** Components *******************************************************/
 h1,
@@ -127,11 +127,6 @@ span,
 li,
 form {
   font: var(--font-p);
-
-  &.eyebrow {
-    font: var(--font-eyebrow);
-    text-transform: uppercase;
-  }
 
   &.red-text {
     color: var(--color-red);
@@ -181,12 +176,21 @@ section {
   background-color: var(--color-black);
   color: var(--color-white);
   border: 2px solid transparent;
-  width: fit-content;
+  justify-content: center;
   text-transform: uppercase;
+  width: fit-content;
+  
 
   &.btn-lg-dark {
     padding: var(--size-md) var(--size-sm);
     border: 2px solid var(--color-white);
+    
+  }
+
+  &.btn-add-cart {
+    padding: var(--size-md) var(--size-sm);
+    border: 2px solid transparent;
+   width: 100%;
   }
 
   &.btn-lg-red {
@@ -194,6 +198,7 @@ section {
     border: 2px solid transparent;
     background-color: var(--color-red);
     color: var(--color-white);
+    w
   }
 
   &.btn-lg-white {
@@ -208,9 +213,9 @@ section {
     color: var(--color-white);
     border: 2px solid transparent;
 
-    &.bug {
+    &.btn-bug {
       border: 2px solid var(--color-red);
-      box-shadow: 0 var(--size-xs) --sm 0 var(--color-shadow);
+      box-shadow: 0 var(--size-xs) 0 var(--color-shadow);
     }
   }
 
@@ -219,6 +224,11 @@ section {
     color: var(--color-black);
     border: 2px solid var(--color-black);
   }
+}
+
+.eyebrow {
+  font: var(--font-eyebrow);
+  text-transform: uppercase;
 }
 
 /****************************************** Header *******************************************************/
@@ -241,6 +251,7 @@ section {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: var(--size-lg);
   padding: var(--size-md);
   width: 100%;
   max-width: var(--size-block);
@@ -249,13 +260,15 @@ section {
 
 .header__bottom-left {
   display: flex;
-  gap: var(--size-lg);
   align-items: center;
+  gap: var(--size-lg);
+  flex: 1;
 }
 
 .header__logo {
   width: 16rem;
   height: auto;
+  flex-shrink: 0;
 }
 
 .header__nav {
@@ -264,10 +277,19 @@ section {
   align-items: center;
 }
 
+.header__search {
+  flex: 1;
+  max-width: 24rem;
+}
+
 .form__field {
-  display: flex;
-  padding: var(--size-md) var(--size-sm);
+  width: 100%;
+  height: var(--field-height);
+  padding: 0 var(--size-sm);
   border: var(--black-border);
+  background-color: var(--color-white);
+  font: var(--font-p);
+  color: var(--color-black);
 }
 
 /********************************** INDEX ***********************************/
@@ -501,9 +523,7 @@ section {
   flex-direction: column;
 }
 
-&.taxonomy__card-severity {
-  border-right: var(--black-border);
-}
+
 
 /************************** Footer *******************/
 
@@ -575,10 +595,7 @@ section {
   gap: var(--size-xl);
   flex-wrap: wrap;
   flex-direction: column;
- 
 }
-
-
 
 .store__block {
   display: flex;
@@ -592,51 +609,80 @@ section {
   gap: var(--size-sm);
 }
 
-/************************** filters *******************/
-.filters {
-  display: flex;
+/************************** Product filters *******************/
+.product__filters {
   border: var(--black-border);
   padding: var(--size-lg);
-  align-items: center;
-  justify-content: center;
-
 }
 
-
-.filters__form {
+.product__filters__form {
   display: flex;
   gap: var(--size-md);
-  align-items: center;
-  justify-content: center;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  & .found__bikes,
+  & .btn {
+    display: inline-flex;
+    align-items: center;
+    height: var(--field-height);
+  }
 }
 
+.product__filter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-xs);
+  flex: 1 1 10rem;
+}
+
+.found__bikes {
+  font: var(--font-h5);
+  text-transform: uppercase;
+}
 /************************** products *******************/
-.products_block {
+.products__block {
   display: flex;
   flex-direction: column;
   gap: var(--size-lg);
 }
 
-.products__grid{
+.products__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: var(--size-lg);
+}
+.product__img {
+  max-width: 250px;
+}
 
-}
-.product__img{
-  max-width: 100px;
-}
-.product__card{
-display: flex;
+/******* Product card *****/
+
+.product__card {
+  display: flex;
   flex-direction: column;
   gap: var(--size-md);
-  border: var(--black-border);      
+  border: var(--black-border);
   padding: var(--size-lg);
-
-
 }
-.product__name{
+.product__name {
   display: flex;
   justify-content: space-between;
+}
+
+.product__title, .product__fav{
+font:var(--font-h5)
+}
+
+.product__meta{
+  display: inline-flex;
+  font: var(--font-eyebrow);
+ color: var(--color-grey);
+}
+
+.product__price{
+  font: var(--font-h4)
 
 }
+                                <span class="product__price
