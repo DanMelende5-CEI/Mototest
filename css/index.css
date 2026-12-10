@@ -297,14 +297,13 @@ section {
   font: var(--font-p);
   color: var(--color-black);
 
-  
-  appearance: textfield;
+   appearance: textfield;
 
   &::-webkit-outer-spin-button,
   &::-webkit-inner-spin-button {
     -webkit-appearance: none;
     margin: 0;
-  }
+}
 
 }
 
@@ -632,7 +631,7 @@ section {
   padding: var(--size-lg);
 }
 
-.product__filters__form {
+.filters__form {
   display: flex;
   gap: var(--size-md);
   align-items: flex-end;
@@ -879,17 +878,55 @@ text-transform: uppercase;
   
 }
 
-
-
-
-.financing__simulator{
+/*finacing */
+.financing{
   display: flex;
   flex-direction: column;
  border: var(--black-border);
  padding: var(--size-md);
- gap: var(--size-md);
+ gap: var(--size-lg);
 }
 
 
+.financing__form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-md);
+}
 
+.financing__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-xs);
+  flex: 1 1 10rem;
+}
 
+.financing__label {
+  font: var(--font-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-grey);
+}
+
+.financing__result {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-md);
+  background-color: var(--color-black);
+  padding: var(--size-lg);
+}
+
+.financing__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-xs);
+  flex: 1 1 10rem; 
+}
+
+.financing__value {
+  font: var(--font-h3);
+  color: var(--color-white);
+
+  &.financing__value--red {
+    color: var(--color-red);
+  }
+}
