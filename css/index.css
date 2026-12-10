@@ -867,8 +867,8 @@ text-transform: uppercase;
 .product__content {
   display: flex;
   flex-direction: column;
+  gap: var(--size-lg);
   flex: var(--flex);
-  justify-content: space-between;
   
 }
 
@@ -876,18 +876,18 @@ text-transform: uppercase;
   display: flex;
   flex-direction: column;
   gap: var(--size-md);
+  
 }
 
-.product__description{
-  display: flex;
-}
+
 
 
 .financing__simulator{
   display: flex;
   flex-direction: column;
-  flex: var(--flex);
  border: var(--black-border);
+ padding: var(--size-md);
+ gap: var(--size-md);
 }
 
 
